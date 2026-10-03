@@ -28,6 +28,12 @@ for named allowlisted services.
 The tools remove private paths from ordinary results and keep the context small.
 The agent sees the evidence needed for the question, not a tour of the machine.
 
+A greeting starts no station audit. Observation budgets and repetition fuses
+stop repeated reads or now-playing polls from becoming an endless tool loop.
+The scheduled hourly operator is a separate read-only service; the Discord
+assistant is another client of the bounded station broker, not this engineering
+agent with a different name.
+
 ## Plan
 
 Plan turns an exact owner request into a dry run. It can identify the affected
