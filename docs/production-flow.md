@@ -13,13 +13,13 @@ a half-written playlist.
 ```text
                                   listeners
                                       |
-                           HTTPS through a named tunnel
+                            public HTTPS boundary
                                       |
                   +-------------------+-------------------+
                   |                                       |
              mount allowlist                         site allowlist
                   |                                       |
-          loopback Icecast                         loopback Caddy
+          stream service                         static site
                   |                                       |
        five Liquidsoap playouts                 static app + live JSON
                   |

@@ -12,7 +12,7 @@ commands.
 
 This is the historical Phase 5 checkpoint, not a list of current services.
 The later [current-state guide](current-state.md) records the native ACE-Step
-worker, self-hosted DGX text routes, editorial sessions and clay receiver.
+worker, self-hosted writing, editorial sessions and clay receiver.
 The general queue and old model tunnel are now retired; their earlier safety
 design is retained below as reference.
 

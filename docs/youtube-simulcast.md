@@ -37,9 +37,9 @@ cannot fail.
 ## What continuous operation means
 
 Workers detect stalled audio/video and reconnect with bounded backoff. The
-host supervisor restarts workers that exit. On this deployment, restart after
-a reboot requires user login and an unlocked secret store. Ingest credentials
-remain outside repositories, configuration files and process arguments.
+supervisor should restart workers that exit. Test reboot recovery with
+the intended credential provider. Keep ingest credentials
+outside repositories, configuration files and process arguments.
 
 Monitoring uses media progress and transition-only alerts. Progress at the
 sender is not proof that a viewer hears sound. The owner confirmed LoFi audio
@@ -54,11 +54,8 @@ interface.
 
 ## Cost and artwork
 
-At roughly 5.1 Mbps per station, five continuous feeds target about 25.6 Mbps
-of upload, or 8.3 TB in a 30-day month before overhead. There is no paid relay
-service or new metered AI workload, but bandwidth, power and hardware are real
-costs. The existing station host runs the relays; no extra model capacity is
-needed for video.
+To estimate upload, multiply the total encoded bitrate by airtime. Allow
+for transport overhead and budget for power and capacity separately.
 
 The clay loops are already on air. A matching channel picture and mobile-safe
 2560 x 1440 banner have also been prepared; applying that channel branding is

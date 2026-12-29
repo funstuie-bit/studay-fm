@@ -3,10 +3,9 @@
 The local agent is an engineering operator. It is not an on-air DJ and it is not
 the autonomous station manager the project is working towards.
 
-Production runs the agent through the Pi coding-agent harness against a
-self-hosted DeepSeek model on the DGX cluster. Routine audits, planning and maintenance conversations
-therefore do not require a metered cloud model. The model choice is less
-important than the boundary around it.
+A self-hosted language model supports routine audits, planning and maintenance
+without a metered cloud service. The model choice matters less than the
+limits on what the operator can do.
 
 ## The three modes
 

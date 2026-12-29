@@ -24,17 +24,17 @@ its own production system.
 - Self-hosted routine writing, speech and music generation, kept away from the
   real-time broadcast path.
 
-## Which machine does which job?
+## Station roles
 
 | Component | Current role |
 |---|---|
-| Small Mac station host | Schedules, five Liquidsoap playouts, Icecast, public-state publication, receiver serving and five independently supervised YouTube relays |
-| RTX 3090 music worker | ACE-Step 1.5 XL Turbo batches with the 1.7B planner; reviewed prompts and separate listening packages |
-| Local writing host | Cydonia presenter prose, Gemma sourced news and short continuity; The Captain has a local writing route too |
-| Two-node DGX Spark cluster | Self-hosted DeepSeek for editorial selection, diary, the read-only operator, Discord assistant and local operations agent |
-| Separate speech worker | Reference-conditioned Chatterbox voices with serialized rendering and audio QA |
+| Playout | Schedules, streams, public state and independent simulcasts |
+| Music | Batch generation, prompt review and listening packages |
+| Writing | Presenter scripts, sourced news and continuity |
+| Editorial | Programme selection, diary and read-only operations queries |
+| Speech | Serialized voice rendering and audio QA |
 
-These are interchangeable roles, not a requirement to copy the same hardware.
+These are logical roles, not a map of the live deployment.
 Clients use configured, bounded interfaces. Addresses, credentials, reference
 audio, private media and recovery records are deliberately absent here.
 
@@ -70,10 +70,9 @@ general generation-queue service is not a live prerequisite; current batches
 use serialized, checkpointed workers.
 
 YouTube transport reconnects are implemented; automatic replacement of a broadcast
-ended by YouTube is not. User services recover after login and an unlocked secret
-store, not before disk unlock. The new channel avatar and banner are prepared, but
-have not been applied to the channel. Simulcast listener-count subtraction is also
-still outstanding.
+ended by YouTube is not part of this checkpoint. The channel avatar and
+banner were prepared but had not yet been applied. Simulcast listener-count
+subtraction was also outstanding.
 
 See [Programme direction](programme-direction.md), [Music](music.md),
 [Receiver](receiver-guide.md) and [Roadmap](../ROADMAP.md).

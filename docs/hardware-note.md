@@ -1,10 +1,8 @@
-# Hardware note: RTX 3090 and M3 Max
+# Hardware note: measure the records you keep
 
-For Studay FM's ACE-Step batches, the NVIDIA RTX 3090 was the better production
-machine. It completed generation substantially faster than the M3 Max Apple
-backend and a larger share of its output survived the human listening review.
-
-That is the result. It is not a general CUDA versus Apple benchmark.
+Studay FM compared two generation backends during a library rebuild. The
+faster backend also produced a higher share of tracks that passed listening
+review. This was an observation, not a controlled benchmark.
 
 ## What was compared
 
@@ -18,7 +16,7 @@ Two outcomes mattered:
 1. How quickly the machine completed the batch.
 2. How many generated tracks were good enough to keep after listening.
 
-The RTX 3090 won on both in this work. Bulk generation moved there as a result.
+Measure both: accepted tracks divided by batch hours gives a useful yield.
 
 ## What is not recorded
 
@@ -45,9 +43,8 @@ result produced records worth keeping.
 
 ## The decision this changed
 
-The RTX 3090 became the bulk music-generation route for this station and this
-configuration. The public record makes no broader judgement about other work on
-the M3 Max.
+A higher yield justified a change of backend for that workload. The result
+does not rank devices for other models, workloads or prompt libraries.
 
 If the model, backend or prompt library changes, the comparison should be run
 again with recorded versions, fixed recipes, equal batch sizes, exact timings

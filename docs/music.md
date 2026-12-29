@@ -18,8 +18,8 @@ lane recipe -> serialized batch -> ACE-Step worker -> candidate audio
 
 ## 1. Versioned generation recipes
 
-The primary bulk route is ACE-Step 1.5 XL Turbo with the 1.7B planner on an RTX
-3090. It uses the native asynchronous task API: submit, checkpoint the returned
+One bulk generation option is ACE-Step 1.5 XL Turbo with the 1.7B planner.
+It uses the native asynchronous task API: submit, checkpoint the returned
 task ID, poll, retrieve and verify audio. The older authenticated server wrapper
 is a separate API; its details below are reference design rather than the
 current batch client's protocol.
@@ -220,10 +220,8 @@ acceptance gate. The project may test sampled review for recipes that sustain a
 high acceptance yield, but that is a future operating policy rather than an
 assumption that automated QA can hear the music.
 
-For this project's ACE-Step workload, the single RTX 3090 backend was materially
-faster than the M3 Max Apple backend and its batches produced fewer human
-rejections. That is a project observation tied to the tested model,
-configuration and prompts, not a general hardware benchmark.
+Compare generation backends by [accepted tracks per hour](hardware-note.md),
+not just raw throughput. A fast batch still needs listening review.
 
 Only policy-approved, technically current files can enter the atomic manifest.
 Models and the operational query surface have no approval capability.

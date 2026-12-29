@@ -26,7 +26,9 @@ You can collapse these onto fewer machines, or keep everything on the stream hos
 On the always-on box:
 
 ```sh
-git clone https://github.com/funstuie-bit/studay-fm
+# Paste the HTTPS clone URL from this repository's Code menu.
+repository_url='PASTE_HTTPS_CLONE_URL_HERE'
+git clone -- "$repository_url" studay-fm
 cd studay-fm
 deploy/install.sh            # build + run, with a health check
 deploy/install.sh --service  # also start at boot (systemd on Linux, launchd on macOS)

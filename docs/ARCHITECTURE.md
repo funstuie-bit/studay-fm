@@ -21,13 +21,13 @@ live services. See [Current state](current-state.md) for active roles and
                                        |
                              HTTPS at the edge
                                        |
-                         outbound-only named tunnel
+                           request allowlist
                                        |
                   +--------------------+--------------------+
                   |                                         |
           approved stream paths                       approved site paths
                   |                                         |
-          Icecast on loopback                       Caddy on loopback
+          stream service                         static file server
                   |                                         |
     +-------------+-------------+                static app + live JSON
     |       |       |       |    |
@@ -283,8 +283,8 @@ the next prompt version but cannot approve a file by itself.
 
 ## Public ingress
 
-Icecast and Caddy listen on loopback. A named tunnel connects outbound to the
-edge and routes only:
+In a reference deployment, bind origins to loopback and configure a reviewed
+HTTPS proxy to route only:
 
 - the five stream mount paths and intended public status resource to Icecast;
 - the built public site allowlist to Caddy.

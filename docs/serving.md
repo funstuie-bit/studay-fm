@@ -1,8 +1,8 @@
 # Deep dive: public access and serving
 
-Studay FM exposes one public hostname through an outbound-only named tunnel. The
-origin services listen on loopback: Icecast serves the five stream mounts, and
-Caddy serves an allowlisted public-site build.
+A public receiver needs only approved site files and stream paths. The example
+below uses a proxy with isolated origins. It is a deployment pattern, not an
+inventory of the live service.
 
 ```text
 listeners -> HTTPS edge -> outbound tunnel connector
@@ -117,7 +117,7 @@ The public site does not need audience analytics to operate. The current design
 loads no PostHog script, external font loader, analytics cookie, or similar
 tracking code.
 
-Cloudflare, Caddy, Icecast, and network providers may still process ordinary
+Hosting and network providers may still process ordinary
 connection metadata as infrastructure. If analytics are reintroduced, review
 disclosure, retention, data minimization, and any applicable consent requirement
 before deployment.
@@ -127,7 +127,7 @@ purpose.
 
 ## 8. TLS
 
-Public TLS terminates at the edge. The tunnel connects to loopback HTTP origins,
+In this example, TLS terminates at the edge. The connector uses local HTTP,
 so the origin does not need a publicly trusted certificate or open TLS port.
 
 Keep tunnel credentials scoped. An account-wide credential is more powerful

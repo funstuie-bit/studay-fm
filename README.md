@@ -130,7 +130,9 @@ breaks, continuous playout and a now-playing page. No GPU, model account or
 private voice material is required.
 
 ```sh
-git clone https://github.com/funstuie-bit/studay-fm
+# Paste the HTTPS clone URL from this repository's Code menu.
+repository_url='PASTE_HTTPS_CLONE_URL_HERE'
+git clone -- "$repository_url" studay-fm
 cd studay-fm
 cp .env.example .env
 # change the two demo passwords
@@ -153,4 +155,5 @@ on [Liquidsoap](https://www.liquidsoap.info/) and
 
 The fictional artists, records, presenters and station identity belong to the
 Studay FM project. Contributions are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md). The code is [MIT licensed](LICENSE).
+[CONTRIBUTING.md](CONTRIBUTING.md) for privacy checks, including the
+external terms file for maintainers. The code is [MIT licensed](LICENSE).

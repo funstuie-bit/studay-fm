@@ -14,11 +14,10 @@ same authentication contract; native services and station wrappers differ.
 
 ## ACE-Step music generation
 
-Bulk generation now uses ACE-Step 1.5's native asynchronous task API on the
-RTX 3090 worker, with XL Turbo and the 1.7B planner. Submit a task, poll its
-identity, retrieve its audio, then advance. It is LAN-only and not exposed
-through the public site. Native task admission may reject an overlapping or
-busy request; clients must respect that response rather than flood the worker.
+For ACE-Step 1.5, use the native asynchronous task API. Submit a task,
+record the task ID, poll for completion, retrieve the audio, then advance.
+Keep this interface separate from the public site. Task admission may reject
+overlapping work; respect that response rather than flooding the worker.
 
 The earlier authenticated wrapper is a different protocol, not a service
 address that can be substituted into a native client. Its reference contract
@@ -64,9 +63,9 @@ moving private character material into deployment checks.
 ## Text generation
 
 Presenter writing and other text work use fixed, allowlisted local inference
-clients. Cydonia supplies presenter prose, Gemma supplies sourced news and
-continuity, and the DGX-hosted DeepSeek route serves editorial selection,
-diary and operations clients. No routine writing requires a paid model API.
+clients. Writing, sourced news, continuity and editorial selection can
+use different models. Keep those interfaces separate from the
+diary and operations clients, even if they share an inference service.
 
 Clients call only the generation routes needed by the station. They expose no
 model pull, delete, filesystem or administration tools. Requests,

@@ -19,7 +19,9 @@ control is developed and proved.
 ### 1. Run the demo
 
 ```sh
-git clone https://github.com/funstuie-bit/studay-fm
+# Paste the HTTPS clone URL from this repository's Code menu.
+repository_url='PASTE_HTTPS_CLONE_URL_HERE'
+git clone -- "$repository_url" studay-fm
 cd studay-fm
 cp .env.example .env
 # edit the two example passwords

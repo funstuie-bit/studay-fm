@@ -15,7 +15,7 @@ Start with the [project direction](../ROADMAP.md) and
 | [Model authority](model-authority.md) | Observation tools, owner-authorised actions, receipts and bounded repair |
 | [Operations agent](operations-agent.md) | Audit, Plan and Maintain modes, confirmation and blocked operations |
 | [Generation boundaries](generation-boundaries.md) | ACE-Step workers, Chatterbox, text generation, news input and batch boundaries |
-| [Hardware note](hardware-note.md) | What the RTX 3090 and M3 Max result showed, and what was never measured |
+| [Hardware note](hardware-note.md) | Comparing generation speed and listening acceptance |
 | [Receiver guide](receiver-guide.md) | The five-station listener experience, player, schedule, catalogue, saved items and privacy |
 | [Voice provenance](voice-provenance.md) | Creative intent, private rights records, reference handling and withdrawal |
 | [Docker demo safety](demo-safety.md) | Passwords, ports, remote services, public exposure and always-on setup |
