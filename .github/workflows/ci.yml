@@ -12,7 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Scrub for private markers and em dashes
+      - name: Test the scrubber with synthetic data
+        run: python3 -B scripts/test_scrub.py
+      - name: Check generic privacy patterns and typography
         run: bash scripts/scrub.sh
       - name: Check public documentation links and code fences
         run: python3 scripts/check-docs.py
