@@ -12,9 +12,9 @@ validated private state
           |
  allowlisted static directory
           |
-  Caddy on loopback
+  static file server
           |
- outbound tunnel and edge
+ public HTTPS endpoint
 ```
 
 The site is a renderer of station truth, not an operations console.

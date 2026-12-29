@@ -155,4 +155,5 @@ on [Liquidsoap](https://www.liquidsoap.info/) and
 
 The fictional artists, records, presenters and station identity belong to the
 Studay FM project. Contributions are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md). The code is [MIT licensed](LICENSE).
+[CONTRIBUTING.md](CONTRIBUTING.md) for privacy checks, including the
+external terms file for maintainers. The code is [MIT licensed](LICENSE).

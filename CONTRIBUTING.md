@@ -19,7 +19,26 @@ before you push:
 
 ```sh
 bash scripts/scrub.sh
+python3 -B scripts/test_scrub.py
+python3 scripts/check-docs.py
 ```
+
+CI runs the generic checks without access to private identifiers. Before
+publishing, maintainers must also set `STUDAYFM_SCRUB_FILE` to the path of a
+restricted UTF-8 file **outside** the checkout. Use one literal per line for
+names, account IDs, hostnames, private paths and agent aliases. Blank lines
+are ignored. Matching is case-insensitive; short alphabetic terms (up to
+three characters) match whole words so longer project names still work.
+
+```sh
+bash scripts/scrub.sh --require-private
+```
+
+Use trusted code for this pass. Never attach the file to a PR, share it with
+fork workflows or paste its contents in a failure report. Inspect images,
+media tags, commit messages and PR descriptions separately. Use the GitHub
+noreply address shown in your account settings for both author and committer;
+configure the identity locally for this repository, not globally.
 
 **House style: no em dashes.** Use commas, colons or parentheses. The scrub
 script also fails on em and en dashes.
